@@ -1,24 +1,41 @@
 package com.WeDemy.wedemy_demo.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.PrePersist;
+import jakarta.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import nonapi.io.github.classgraph.json.Id;
-import org.bson.types.ObjectId;
-import org.springframework.data.mongodb.core.mapping.Document;
+
+import java.util.UUID;
 
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
-@Document(collection = "admin")
+@Entity
+@Table(name = "admins")
 public class Admin {
+
     @Id
     @Schema(hidden = true)
+    @Column(nullable = false, updatable = false, length = 36)
     private String id;
+
+    @Column(nullable = false, unique = true)
     private String userName;
+
+    @Column(nullable = false)
     private String password;
 
+    @PrePersist
+    public void prePersist() {
+        if (id == null || id.isBlank()) {
+            id = UUID.randomUUID().toString();
+        }
+    }
 }

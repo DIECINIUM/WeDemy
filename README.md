@@ -8,5 +8,32 @@ An API for a course-selling website built with Spring Boot, featuring JWT-based 
 
 ![image](https://github.com/user-attachments/assets/dc6eb872-c8ba-4c4f-913c-7f1911ff7b87)
 
+## Running with PostgreSQL (local)
+
+Set datasource environment variables and run:
+
+```bash
+SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/wedemy \
+SPRING_DATASOURCE_USERNAME=postgres \
+SPRING_DATASOURCE_PASSWORD=postgres \
+./mvnw spring-boot:run
+```
+
+## Running with Docker Compose
+
+Start backend + PostgreSQL together:
+
+```bash
+docker compose up --build
+```
+
+App: `http://localhost:8080`  
+Database: `localhost:5432`
+
+To stop:
+
+```bash
+docker compose down
+```
 
 
